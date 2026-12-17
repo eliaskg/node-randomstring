@@ -66,7 +66,10 @@ randomstring.generate({
     - `capitalization` - define whether the output should be lowercase / uppercase only. (default: null) [OPTIONAL]
       - `lowercase`
       - `uppercase`
+    - `secure` - if true, fail with an error instead of silently falling back to `Math.random()` when no cryptographically secure random source is available. (default: false) [OPTIONAL]
   - `cb` - Optional.  If provided uses async version of `crypto.randombytes`
+
+If no cryptographically secure random source is available (for example in some browser or React Native environments), the synchronous API falls back to `Math.random()`, which is predictable. A warning is emitted the first time this happens. Use `secure: true` if you generate tokens or other security-sensitive strings and want an error instead of the fallback.
 
 ## Command Line Usage
 

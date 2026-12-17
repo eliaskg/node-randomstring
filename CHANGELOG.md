@@ -1,3 +1,12 @@
+1.3.4 / Dec 17, 2026
+==================
+  * Fixed the fallback to `Math.random()` using `* 255` instead of `* 256`, so byte value 255 was never generated
+  * Emit a warning the first time the synchronous API falls back to `Math.random()` because no secure random source is available
+  * Added `secure: true` option that fails with an error instead of falling back to `Math.random()`
+  * Fixed the async API calling the callback with an error and then throwing a `TypeError` because of a missing `return` after `cb(err)`
+
+Thanks to [Lukmana](https://github.com/lukmansaputra) for reporting these issues.
+
 1.3.2 / Oct 01, 2026
 ==================
   * Moved repository to my personal github account
