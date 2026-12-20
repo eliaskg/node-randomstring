@@ -124,6 +124,45 @@ describe("randomstring.generate(options)", function() {
     assert.equal(search, -1);
   });
 
+  it("accepts a charset of 256 unique characters", function() {
+    var charset = '';
+    for (var i = 0; i < 256; i++) {
+      charset += String.fromCharCode(i);
+    }
+    assert.equal(random({ length: 5, charset: charset }).length, 5);
+  });
+
+  it("throws for a charset longer than 256 characters", function() {
+    var charset = '';
+    for (var i = 0; i < 257; i++) {
+      charset += String.fromCharCode(i);
+    }
+    assert.throws(function() {
+      random({ length: 5, charset: charset });
+    }, RangeError);
+  });
+
+  it("throws for an empty charset array", function() {
+    assert.throws(function() {
+      random({ length: 5, charset: [] });
+    }, RangeError);
+  });
+
+  it("throws for an array of charsets that yields no characters", function() {
+    assert.throws(function() {
+      random({ length: 5, charset: [''] });
+    }, RangeError);
+  });
+
+  it("throws for an invalid charset async", function(done) {
+    assert.throws(function() {
+      random({ length: 5, charset: [] }, function(err, string) {
+        assert.fail('callback should not be called');
+      });
+    }, RangeError);
+    done();
+  });
+
   it("returns unique strings", function() {
     var results = {};
     for (var i = 0; i < 1000; i++) {

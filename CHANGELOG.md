@@ -1,3 +1,7 @@
+1.3.5 / Dec 20, 2026
+==================
+  * Throw a RangeError when the charset contains fewer than 1 or more than 256 unique characters, instead of hanging forever
+
 1.3.4 / Dec 17, 2026
 ==================
   * Fixed the fallback to `Math.random()` using `* 255` instead of `* 256`, so byte value 255 was never generated
